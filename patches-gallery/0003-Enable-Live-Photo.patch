@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Wed, 25 Nov 2026 23:59:00 +0800
+Subject: [PATCH] Enable Live Photo
+
+---
+diff --git a/smali_classes9/com/oplus/aiunit/vision/p35.smali b/smali_classes9/com/oplus/aiunit/vision/p35.smali
+--- a/smali_classes9/com/oplus/aiunit/vision/p35.smali
++++ b/smali_classes9/com/oplus/aiunit/vision/p35.smali
+@@ -682,12 +682,14 @@
+ .end method
+ 
+ .method public static final g(Ljava/lang/String;ZZ)Z
+-    .locals 3
++    .locals 4
+     .annotation build Lkotlin/jvm/JvmOverloads;
+     .end annotation
+ 
+     .annotation runtime Lkotlin/jvm/JvmStatic;
+     .end annotation
++
++    move-object v3, p0
+ 
+     .line 1
+     const-string v0, "configId"
+@@ -873,6 +875,58 @@
+     .line 80
+     .line 81
+     :goto_3
++    const-string v0, "feature_is_support_olive"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_olive_check_2
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_olive_check_2
++    const-string v0, "feature_is_support_olive_slide_play"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_olive_check_3
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_olive_check_3
++    const-string v0, "feature_is_support_video_extract_olive"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_olive_check_4
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_olive_check_4
++    const-string v0, "feature_olive_slow_motion_recommend_popup_shown"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_olive_done
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_olive_done
+     return p2
+ .end method
+ 

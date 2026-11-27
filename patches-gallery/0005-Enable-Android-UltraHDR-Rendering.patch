@@ -1,0 +1,80 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Thu, 26 Nov 2026 21:55:00 +0800
+Subject: [PATCH] Enable Android UltraHDR Rendering
+
+---
+diff --git a/smali_classes10/com/oplus/aiunit/vision/h9f$c8.smali b/smali_classes10/com/oplus/aiunit/vision/h9f$c8.smali
+index 3ba1c9e..b877b3c 100644
+--- a/smali_classes10/com/oplus/aiunit/vision/h9f$c8.smali
++++ b/smali_classes10/com/oplus/aiunit/vision/h9f$c8.smali
+@@ -55,21 +55,12 @@
+ .method public final invoke()Ljava/lang/Boolean;
+     .locals 5
+ 
+-    const/16 v0, 0x1f
+-
+-    .line 2
+-    invoke-static {v0}, Lcom/oplus/aiunit/vision/uad;->n(I)Z
+-
+-    move-result v0
+-
+     const/4 v1, 0x2
+ 
+     const-string v2, "OtherSystemStorage"
+ 
+     const/4 v3, 0x0
+ 
+-    if-eqz v0, :cond_2
+-
+     .line 3
+     :try_start_0
+     sget-object p0, Lkotlin/Result;->Companion:Lkotlin/Result$Companion;
+diff --git a/smali_classes9/com/oplus/aiunit/vision/p35.smali b/smali_classes9/com/oplus/aiunit/vision/p35.smali
+index df239f4..efd06f6 100644
+--- a/smali_classes9/com/oplus/aiunit/vision/p35.smali
++++ b/smali_classes9/com/oplus/aiunit/vision/p35.smali
+@@ -920,12 +920,42 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_8
++    if-eqz v1, :cond_uhdr_check_1
+ 
+     const/4 v0, 0x1
+ 
+     return v0
+ 
++    :cond_uhdr_check_1
++    const-string v0, "feature_is_support_ultra_hdr"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_uhdr_check_2
++
++    invoke-static {}, Lcom/oplus/view/OplusEdrUtils;->isUHDRSupport()Z
++
++    move-result v0
++
++    return v0
++
++    :cond_uhdr_check_2
++    const-string v0, "feature_is_open_image_brightness_enhance"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_8
++
++    invoke-static {}, Lcom/oplus/view/OplusEdrUtils;->isUHDRSupport()Z
++
++    move-result v0
++
++    return v0
++
+     :cond_8
+     return p2
+ .end method

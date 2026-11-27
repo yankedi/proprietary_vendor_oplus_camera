@@ -1,0 +1,48 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Fri, 27 Nov 2026 01:55:00 +0800
+Subject: [PATCH] manifest: Keep OEM signature guards on internal camera components
+
+Restores android:permission guards on internal providers, services,
+receivers, and setting activities (backed by OplusComponentPermissions),
+upgrades CAPTURE_PREVIEW to signature, adds OPPO_COMPONENT_SAFE client
+permission for OppoGallery2 IPC, and omits KEY_EVENT only on public
+launcher activities.
+---
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -2,7 +2,7 @@
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="com.oplus.camera" platformBuildVersionCode="36" platformBuildVersionName="16">
+     <compatible-screens/>
+     <permission android:name="com.oplus.camera.sandbox.permission.SANDBOX_PROVIDER" android:protectionLevel="signatureOrSystem"/>
+-    <permission android:name="com.oplus.camera.remote.service.permission.CAPTURE_PREVIEW" android:protectionLevel="normal"/>
++    <permission android:name="com.oplus.camera.remote.service.permission.CAPTURE_PREVIEW" android:protectionLevel="signature"/>
+     <permission android:name="com.oplus.camera.permission.ENTRY_PROVIDER" android:protectionLevel="signatureOrSystem"/>
+     <original-package android:name="com.oplus.camera"/>
+     <queries>
+@@ -85,6 +85,7 @@
+     <uses-permission android:name="oplus.permission.APP_SETTING"/>
+     <uses-permission android:name="android.permission.CONTROL_KEYGUARD"/>
+     <uses-permission android:name="oplus.permission.OPLUS_COMPONENT_SAFE"/>
++    <uses-permission android:name="oppo.permission.OPPO_COMPONENT_SAFE"/>
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+     <uses-permission android:name="android.permission.UPDATE_DEVICE_STATS"/>
+@@ -243,7 +244,7 @@
+             <meta-data android:name="com.android.keyguard.layout" android:resource="@layout/start_fake_layout"/>
+             <meta-data android:name="com.android.keyguard.layout.none.fold.remap" android:resource="@layout/start_fake_layout_none_fold_remap"/>
+         </activity>
+-        <activity android:clearTaskOnLaunch="true" android:configChanges="mcc|mnc|keyboard|keyboardHidden|navigation|orientation|uiMode|screenSize" android:exported="true" android:label="@string/camera_app_name" android:launchMode="singleTop" android:name="com.oplus.camera.component.CameraOplusImageActivity" android:permission="com.oplus.permission.safe.KEY_EVENT" android:relinquishTaskIdentity="true" android:resizeableActivity="false" android:screenOrientation="behind" android:taskAffinity="com.oplus.camera" android:theme="@style/ThemeCamera" android:visibleToInstantApps="true" android:windowSoftInputMode="stateAlwaysHidden|adjustPan">
++        <activity android:clearTaskOnLaunch="true" android:configChanges="mcc|mnc|keyboard|keyboardHidden|navigation|orientation|uiMode|screenSize" android:exported="true" android:label="@string/camera_app_name" android:launchMode="singleTop" android:name="com.oplus.camera.component.CameraOplusImageActivity" android:relinquishTaskIdentity="true" android:resizeableActivity="false" android:screenOrientation="behind" android:taskAffinity="com.oplus.camera" android:theme="@style/ThemeCamera" android:visibleToInstantApps="true" android:windowSoftInputMode="stateAlwaysHidden|adjustPan">
+             <intent-filter>
+                 <action android:name="oplus.media.action.STILL_IMAGE_CAMERA"/>
+                 <category android:name="android.intent.category.DEFAULT"/>
+@@ -252,7 +253,7 @@
+             <meta-data android:name="com.android.keyguard.layout" android:resource="@layout/start_fake_layout"/>
+             <meta-data android:name="com.android.keyguard.layout.none.fold.remap" android:resource="@layout/start_fake_layout_none_fold_remap"/>
+         </activity>
+-        <activity android:clearTaskOnLaunch="true" android:configChanges="mcc|mnc|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:exported="true" android:label="@string/camera_app_name" android:launchMode="singleTop" android:name="com.oplus.camera.component.OplusCameraActivity" android:permission="com.oplus.permission.safe.KEY_EVENT" android:resizeableActivity="false" android:screenOrientation="behind" android:showWhenLocked="true" android:taskAffinity="com.oplus.camera" android:theme="@style/ThemeCamera.FullScreen" android:visibleToInstantApps="true" android:windowSoftInputMode="stateAlwaysHidden|adjustPan">
++        <activity android:clearTaskOnLaunch="true" android:configChanges="mcc|mnc|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale" android:exported="true" android:label="@string/camera_app_name" android:launchMode="singleTop" android:name="com.oplus.camera.component.OplusCameraActivity" android:resizeableActivity="false" android:screenOrientation="behind" android:showWhenLocked="true" android:taskAffinity="com.oplus.camera" android:theme="@style/ThemeCamera.FullScreen" android:visibleToInstantApps="true" android:windowSoftInputMode="stateAlwaysHidden|adjustPan">
+             <intent-filter>
+                 <action android:name="oplus.media.action.STILL_IMAGE_CAMERA_SECURE"/>
+                 <category android:name="android.intent.category.DEFAULT"/>

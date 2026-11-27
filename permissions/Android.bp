@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "OplusComponentPermissions",
+    certificate: "platform",
+    system_ext_specific: true,
+    sdk_version: "current",
+    manifest: "AndroidManifest.xml",
+}

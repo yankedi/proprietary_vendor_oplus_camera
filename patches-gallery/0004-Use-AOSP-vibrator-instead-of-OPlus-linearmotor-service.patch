@@ -1,0 +1,86 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Thu, 26 Nov 2026 20:55:00 +0800
+Subject: [PATCH] Use AOSP vibrator instead of OPlus linearmotor service
+
+---
+diff --git a/smali_classes5/com/oplusos/vfxsdk/doodleengine/toolkit/Toolkit.smali b/smali_classes5/com/oplusos/vfxsdk/doodleengine/toolkit/Toolkit.smali
+index eabd1d9..319a2a3 100644
+--- a/smali_classes5/com/oplusos/vfxsdk/doodleengine/toolkit/Toolkit.smali
++++ b/smali_classes5/com/oplusos/vfxsdk/doodleengine/toolkit/Toolkit.smali
+@@ -1181,14 +1181,10 @@
+ 
+     move-result-object v0
+ 
+-    const-string v3, "linearmotor"
+-
+-    invoke-virtual {v0, v3}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++    invoke-static {v0}, Lcom/oplus/os/LinearmotorVibrator;->create(Landroid/content/Context;)Lcom/oplus/os/LinearmotorVibrator;
+ 
+     move-result-object v0
+ 
+-    check-cast v0, Lcom/oplus/os/LinearmotorVibrator;
+-
+     .line 50
+     sput-object v0, Lcom/oplusos/vfxsdk/doodleengine/toolkit/Toolkit;->mLinearmotorVibrator:Lcom/oplus/os/LinearmotorVibrator;
+     :try_end_0
+diff --git a/smali_classes6/com/coui/appcompat/vibrateutil/VibrateUtils.smali b/smali_classes6/com/coui/appcompat/vibrateutil/VibrateUtils.smali
+index 88fff1c..f79a434 100644
+--- a/smali_classes6/com/coui/appcompat/vibrateutil/VibrateUtils.smali
++++ b/smali_classes6/com/coui/appcompat/vibrateutil/VibrateUtils.smali
+@@ -262,19 +262,9 @@
+ 
+     .line 15
+     :cond_0
+-    const-string v1, "linearmotor"
++    invoke-static {p0}, Lcom/oplus/os/LinearmotorVibrator;->create(Landroid/content/Context;)Lcom/oplus/os/LinearmotorVibrator;
+ 
+-    .line 16
+-    .line 17
+-    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    .line 18
+-    .line 19
+-    .line 20
+     move-result-object p0
+-
+-    .line 21
+-    check-cast p0, Lcom/oplus/os/LinearmotorVibrator;
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+diff --git a/smali_classes8/com/oplus/aiunit/vision/h9c.smali b/smali_classes8/com/oplus/aiunit/vision/h9c.smali
+index c3a786d..84fc722 100644
+--- a/smali_classes8/com/oplus/aiunit/vision/h9c.smali
++++ b/smali_classes8/com/oplus/aiunit/vision/h9c.smali
+@@ -45,29 +45,10 @@
+     .end annotation
+ 
+     .line 1
+-    const-string v0, "linearmotor"
++    invoke-static {p1}, Lcom/oplus/os/LinearmotorVibrator;->create(Landroid/content/Context;)Lcom/oplus/os/LinearmotorVibrator;
+ 
+-    .line 2
+-    .line 3
+-    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    .line 4
+-    .line 5
+-    .line 6
+     move-result-object p1
+ 
+-    .line 7
+-    const-string v0, "null cannot be cast to non-null type com.oplus.os.LinearmotorVibrator"
+-
+-    .line 8
+-    .line 9
+-    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    .line 10
+-    .line 11
+-    .line 12
+-    check-cast p1, Lcom/oplus/os/LinearmotorVibrator;
+-
+     .line 13
+     .line 14
+     iput-object p1, p0, Lcom/oplus/aiunit/vision/h9c;->a:Lcom/oplus/os/LinearmotorVibrator;

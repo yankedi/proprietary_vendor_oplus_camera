@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Wed, 25 Nov 2026 23:59:00 +0800
+Subject: [PATCH] ActionReceiver: Inject RECEIVER_NOT_EXPORTED when running registerReceiver()
+
+---
+diff --git a/smali_classes10/com/oplus/aiunit/vision/c00.smali b/smali_classes10/com/oplus/aiunit/vision/c00.smali
+--- a/smali_classes10/com/oplus/aiunit/vision/c00.smali
++++ b/smali_classes10/com/oplus/aiunit/vision/c00.smali
+@@ -125,6 +125,13 @@
+     .line 15
+     iget v6, v0, Lcom/oplus/aiunit/vision/e00;->c:I
+ 
++    and-int/lit8 v0, v6, 0x6
++
++    if-nez v0, :cond_skip_or
++
++    or-int/lit8 v6, v6, 0x4
++
++    :cond_skip_or
+     .line 16
+     invoke-virtual/range {v1 .. v6}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+ 

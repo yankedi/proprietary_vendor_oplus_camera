@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: yankedi <2696596951@qq.com>
+Date: Wed, 25 Nov 2026 23:59:00 +0800
+Subject: [PATCH] Use AOSP vibrator instead of OPlus linearmotor service
+
+---
+diff --git a/smali/com/oplus/camera/f$k.smali b/smali/com/oplus/camera/f$k.smali
+--- a/smali/com/oplus/camera/f$k.smali
++++ b/smali/com/oplus/camera/f$k.smali
+@@ -44,19 +44,9 @@
+ 
+     .line 13
+     .line 14
+-    const-string v1, "linearmotor"
++    invoke-static {p0}, Lcom/oplus/os/LinearmotorVibrator;->create(Landroid/content/Context;)Lcom/oplus/os/LinearmotorVibrator;
+ 
+-    .line 15
+-    .line 16
+-    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    .line 17
+-    .line 18
+-    .line 19
+     move-result-object p0
+-
+-    .line 20
+-    check-cast p0, Lcom/oplus/os/LinearmotorVibrator;
+ 
+     .line 21
+     .line 22
+diff --git a/smali_classes25/f3/a.smali b/smali_classes25/f3/a.smali
+--- a/smali_classes25/f3/a.smali
++++ b/smali_classes25/f3/a.smali
+@@ -78,19 +78,9 @@
+ 
+     .line 15
+     :cond_0
+-    const-string v1, "linearmotor"
+-
+-    .line 16
+-    .line 17
+-    invoke-virtual {p0, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+-
+-    .line 18
+-    .line 19
+-    .line 20
++    invoke-static {p0}, Lcom/oplus/os/LinearmotorVibrator;->create(Landroid/content/Context;)Lcom/oplus/os/LinearmotorVibrator;
++
+     move-result-object p0
+-
+-    .line 21
+-    check-cast p0, Lcom/oplus/os/LinearmotorVibrator;
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
